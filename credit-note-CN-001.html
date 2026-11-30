@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Note CN-001</title>
+<style>
+  :root {
+    --ink: #1a1d21;
+    --muted: #5f6670;
+    --line: #d9dde2;
+    --soft: #f4f6f8;
+    --accent: #b3261e;
+    --fill: #fff7d6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #e9ecef; color: var(--ink);
+    font: 10pt/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+  .toolbar { max-width: 210mm; margin: 16px auto 0; display: flex; gap: 8px; flex-wrap: wrap;
+    padding: 0 16px; font-size: 9.5pt; color: var(--muted); align-items: center; }
+  .toolbar button { font: inherit; padding: 6px 12px; border: 1px solid var(--line);
+    background: #fff; border-radius: 4px; cursor: pointer; color: var(--ink); }
+  .toolbar button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .page { width: 210mm; min-height: 296mm; margin: 16px auto 32px; background: #fff;
+    padding: 16mm 16mm 14mm; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+
+  /* Editable placeholders */
+  [contenteditable] { outline: none; border-radius: 2px; }
+  [contenteditable]:hover, [contenteditable]:focus { background: var(--fill); }
+  .ph { color: #8a6d00; }
+
+  /* Header */
+  .head { display: flex; justify-content: space-between; align-items: flex-start;
+    border-bottom: 3px solid var(--ink); padding-bottom: 10px; margin-bottom: 18px; }
+  .title { font-size: 26pt; font-weight: 800; letter-spacing: .04em; margin: 0; line-height: 1; }
+  .subtitle { margin-top: 6px; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .12em;
+    color: var(--accent); font-weight: 700; }
+  .meta { border-collapse: collapse; font-size: 9.5pt; }
+  .meta td { padding: 2px 0 2px 14px; }
+  .meta td:first-child { color: var(--muted); text-align: right; }
+  .meta td:last-child { font-weight: 600; text-align: right; }
+
+  /* Parties */
+  .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  .party { border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; }
+  .label { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .12em;
+    color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+  .party .name { font-weight: 700; font-size: 11pt; }
+  .vatno { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .vatno .cancelled { font-size: 8.5pt; color: var(--accent); font-weight: 600; }
+
+  /* Reason */
+  .reason { border-left: 4px solid var(--accent); background: #fcf1f0;
+    padding: 10px 12px; margin-bottom: 18px; font-size: 9.5pt; }
+  .reason strong { color: var(--accent); }
+
+  /* Table */
+  table.items { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  .items th { text-align: left; font-size: 7.5pt; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--muted); border-bottom: 2px solid var(--ink); padding: 6px 6px; font-weight: 700; }
+  .items td { border-bottom: 1px solid var(--line); padding: 7px 6px; vertical-align: top; }
+  .items .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .items th.num { text-align: right; }
+  .items .ref { white-space: nowrap; }
+  .items .ref small { display: block; color: var(--muted); }
+  .items input.vat { width: 70px; text-align: right; font: inherit; border: 1px solid var(--line);
+    border-radius: 3px; padding: 2px 4px; background: var(--fill); font-variant-numeric: tabular-nums; }
+  .items .rm { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 11pt; }
+  .col-rm { width: 22px; }
+  .vat-print { display: none; }
+
+  /* Totals */
+  .lower { display: grid; grid-template-columns: 1fr 78mm; gap: 18px; margin-top: 16px; }
+  table.totals { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  .totals td { padding: 5px 6px; border-bottom: 1px solid var(--line); }
+  .totals td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .totals tr.grand td { border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+    font-weight: 800; font-size: 11pt; background: var(--soft); }
+
+  .refund .opt { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; }
+  .box { width: 11px; height: 11px; border: 1.5px solid var(--ink); flex: none; margin-top: 3px;
+    cursor: pointer; display: inline-grid; place-items: center; font-size: 9px; line-height: 1; }
+  .refund dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 6px 0 0 19px; font-size: 9pt; }
+  .refund dt { color: var(--muted); }
+  .refund dd { margin: 0; border-bottom: 1px dotted var(--line); min-height: 1.3em; }
+
+  .foot { margin-top: 26px; padding-top: 10px; border-top: 1px solid var(--line);
+    font-size: 8pt; color: var(--muted); }
+  .foot p { margin: 0 0 4px; }
+
+  @media print {
+    @page { size: A4; margin: 0; }
+    html, body { background: #fff; }
+    .toolbar, .no-print, .col-rm { display: none !important; }
+    .page { margin: 0; box-shadow: none; width: auto; min-height: 0; }
+    [contenteditable]:hover, [contenteditable]:focus { background: none; }
+    .ph { color: inherit; }
+    .vat-wrap { display: none; }
+    .vat-print { display: inline !important; }
+    .items tr, .lower { break-inside: avoid; }
+  }
+  @media screen and (max-width: 820px) {
+    .page { width: auto; margin: 12px 16px; padding: 18px; min-height: 0; }
+    .parties, .lower { grid-template-columns: 1fr; }
+    .head { flex-direction: column; gap: 12px; }
+    .items { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <button class="primary" onclick="window.print()">Print / Save as PDF</button>
+  <button onclick="addRow()">+ Add invoice row</button>
+  <span>Click any highlighted text to edit. Enter the VAT amount per invoice; totals calculate automatically.</span>
+</div>
+
+<div class="page">
+
+  <!-- 1. HEADER & IDENTIFIERS -->
+  <header class="head">
+    <div>
+      <h1 class="title">VAT CREDIT NOTE</h1>
+      <div class="subtitle">This is not an invoice &mdash; no payment is due</div>
+    </div>
+    <table class="meta">
+      <tr><td>Credit Note No.</td><td>CN-001</td></tr>
+      <tr><td>Date of Issue</td><td>30/11/2026</td></tr>
+      <tr><td>Currency</td><td>GBP (&pound;)</td></tr>
+    </table>
+  </header>
+
+  <!-- 2. BUSINESS & CLIENT DETAILS -->
+  <section class="parties">
+    <div class="party">
+      <div class="label">Supplier</div>
+      <div class="name">Thale Mclernon Ltd</div>
+      <div>Lytchett House<br>13 Freeland Park<br>Poole BH16 6FA<br>United Kingdom</div>
+      <div>thalemclernon@gmail.com</div>
+      <div style="color:var(--muted);font-size:8.5pt">Registered Company No. 14611282</div>
+      <div class="vatno">
+        <div class="label">VAT Registration No.</div>
+        <div>452048804</div>
+        <div class="cancelled">(VAT registration cancelled effective <span>01/08/2026</span>)</div>
+      </div>
+    </div>
+    <div class="party">
+      <div class="label">Customer</div>
+      <div class="name">NSY Digital Limited</div>
+      <div>Suite B<br>42 - 44 Bishopsgate<br>London EC2N 4AH<br>United Kingdom</div>
+      <div style="color:var(--muted);font-size:8.5pt;margin-top:4px">Customer Ref: NSY D</div>
+    </div>
+  </section>
+
+  <!-- 3. REASON FOR CREDIT -->
+  <section class="reason">
+    <strong>Reason for Credit:</strong> Refund and cancellation of VAT charged in error following VAT
+    deregistration on <span>01/08/2026</span>.
+    Net service charges remain valid.
+  </section>
+
+  <!-- 4. ITEMISED TABLE -->
+  <table class="items">
+    <thead>
+      <tr>
+        <th>Original Invoice No. &amp; Date</th>
+        <th>Service Description</th>
+        <th class="num">Net Credited</th>
+        <th class="num">VAT Rate</th>
+        <th class="num">VAT Credited</th>
+        <th class="num">Gross Credited</th>
+        <th class="col-rm no-print"></th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <!-- 5. TOTALS & REFUND DETAILS -->
+  <section class="lower">
+    <div class="refund">
+      <div class="label">Refund Status / Settlement</div>
+      <div class="opt"><span class="box" onclick="tick(this)">&#10003;</span>
+        <div><strong>Refunded by bank transfer</strong> to the customer&rsquo;s nominated account.
+          <dl>
+            <dt>Refund payment date</dt><dd contenteditable></dd>
+            <dt>Payment reference</dt><dd contenteditable></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <table class="totals">
+      <tr><td>Total Net Credited</td><td>&pound;0.00</td></tr>
+      <tr><td>Total VAT Credited (at <span id="rateLbl">20%</span>)</td><td id="totVat">&pound;0.00</td></tr>
+      <tr class="grand"><td>Total Credit / Refund Due to Customer</td><td id="totGross">&pound;0.00</td></tr>
+    </table>
+  </section>
+
+  <footer class="foot">
+    <p><strong>Attachments:</strong> copies of original invoices 85, 86 and 87 are attached on the following pages for reference.</p>
+    <p>This credit note cancels the VAT element only of the original invoices listed above. The net value of
+      each original invoice is unaffected and remains payable/paid in full.</p>
+    <p>Please retain this credit note with the original invoices. If you have reclaimed this VAT as input tax,
+      you should reduce your VAT claim by the Total VAT Credited in the VAT period in which this credit note is issued.</p>
+  </footer>
+</div>
+
+<script>
+  const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
+
+  // Starter rows — edit or add as needed
+  const starter = [
+    { ref: 'Invoice 85', date: '30/08/2026', desc: 'Creative Strategist &amp; Consultant Services', vat: '573.87' },
+    { ref: 'Invoice 86', date: '01/10/2026', desc: 'Creative Strategist &amp; Consultant Services', vat: '1186.00' },
+    { ref: 'Invoice 87', date: '30/10/2026', desc: 'Creative Strategist &amp; Consultant Services', vat: '1186.00' },
+  ];
+
+  function addRow(d = { ref: 'INV-00X', date: 'DD/MM/YYYY', desc: '[Service description]', vat: '' }) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="ref"><span>${d.ref}</span><small>${d.date}</small></td>
+      <td>${d.desc}</td>
+      <td class="num">${gbp.format(0)}</td>
+      <td class="num"><span class="rate">20</span>%</td>
+      <td class="num"><span class="vat-wrap">&pound;<input class="vat" inputmode="decimal" placeholder="0.00" value="${d.vat}"></span><span class="vat-print"></span></td>
+      <td class="num gross">${gbp.format(0)}</td>
+      <td class="col-rm no-print"><button class="rm" title="Remove row" onclick="this.closest('tr').remove(); recalc()">&times;</button></td>`;
+    document.getElementById('rows').appendChild(tr);
+    tr.querySelector('.vat').addEventListener('input', recalc);
+    tr.querySelector('.vat').addEventListener('blur', e => {
+      const v = parseFloat(e.target.value); if (!isNaN(v)) e.target.value = v.toFixed(2);
+    });
+    tr.querySelector('.rate').addEventListener('input', recalc);
+    recalc();
+  }
+
+  function recalc() {
+    let total = 0; const rates = new Set();
+    document.querySelectorAll('#rows tr').forEach(tr => {
+      const v = parseFloat(tr.querySelector('.vat').value) || 0;
+      tr.querySelector('.gross').textContent = gbp.format(v);
+      tr.querySelector('.vat-print').textContent = gbp.format(v);
+      total += v;
+      rates.add(tr.querySelector('.rate').textContent.trim() + '%');
+    });
+    document.getElementById('totVat').textContent = gbp.format(total);
+    document.getElementById('totGross').textContent = gbp.format(total);
+    document.getElementById('rateLbl').textContent = rates.size === 1 ? [...rates][0] : 'various rates';
+  }
+
+  function tick(el) {
+    document.querySelectorAll('.refund .box').forEach(b => b.innerHTML = '');
+    el.innerHTML = '&#10003;';
+  }
+
+  // Keep the deregistration date in sync wherever it appears
+  document.querySelectorAll('[data-sync="dereg"]').forEach(el => el.addEventListener('input', () => {
+    document.querySelectorAll('[data-sync="dereg"]').forEach(o => { if (o !== el) o.textContent = el.textContent; });
+  }));
+
+  starter.forEach(addRow);
+</script>
+</body>
+</html>
