@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1100" height="560" fill="#fff"/>
+  <text x="40" y="36" font-size="20" font-weight="bold" fill="#222">Top of wardrobe: 118 long × 50 deep × 60 high (cm)</text>
+
+  <!-- ===== FRONT VIEW ===== 5px = 1cm -->
+  <text x="60" y="80" font-size="16" font-weight="bold" fill="#222">FRONT VIEW (standing in front of the wardrobe)</text>
+  <rect x="60" y="100" width="590" height="300" fill="#f7f7f7" stroke="#999" stroke-width="2" stroke-dasharray="8,5"/>
+  <text x="355" y="142" font-size="14" fill="#888" text-anchor="middle">15 cm spare above (air)</text>
+
+  <!-- small boxes (front ones visible) -->
+  <g fill="#e8f1ea" stroke="#2f6b3e" stroke-width="2">
+    <rect x="60" y="175" width="190" height="75"/>
+    <rect x="250" y="175" width="190" height="75"/>
+    <rect x="440" y="175" width="190" height="75"/>
+  </g>
+  <g font-size="13" fill="#2f6b3e" text-anchor="middle">
+    <text x="155" y="210">SMALL</text><text x="155" y="228">38 × 25 × 15</text>
+    <text x="345" y="210">SMALL</text><text x="345" y="228">38 × 25 × 15</text>
+    <text x="535" y="210">SMALL</text><text x="535" y="228">38 × 25 × 15</text>
+  </g>
+
+  <!-- large boxes -->
+  <g fill="#dbe7f5" stroke="#2b5c9e" stroke-width="2">
+    <rect x="60" y="250" width="190" height="150"/>
+    <rect x="250" y="250" width="190" height="150"/>
+    <rect x="440" y="250" width="190" height="150"/>
+  </g>
+  <g font-size="15" fill="#2b5c9e" text-anchor="middle" font-weight="bold">
+    <text x="155" y="320">LARGE</text><text x="345" y="320">LARGE</text><text x="535" y="320">LARGE</text>
+  </g>
+  <g font-size="13" fill="#2b5c9e" text-anchor="middle">
+    <text x="155" y="340">38 × 51 × 30</text><text x="345" y="340">38 × 51 × 30</text><text x="535" y="340">38 × 51 × 30</text>
+  </g>
+
+  <rect x="60" y="400" width="590" height="10" fill="#8a6a4a"/>
+  <text x="640" y="395" font-size="11" fill="#888" text-anchor="end">4 cm</text>
+
+  <!-- dims -->
+  <g stroke="#444" stroke-width="1.5">
+    <line x1="60" y1="430" x2="650" y2="430"/><line x1="60" y1="424" x2="60" y2="436"/><line x1="650" y1="424" x2="650" y2="436"/>
+    <line x1="40" y1="100" x2="40" y2="400"/><line x1="34" y1="100" x2="46" y2="100"/><line x1="34" y1="400" x2="46" y2="400"/>
+  </g>
+  <text x="355" y="450" font-size="14" fill="#222" text-anchor="middle">118 cm (boxes use 114)</text>
+  <text x="28" y="250" font-size="14" fill="#222" text-anchor="middle" transform="rotate(-90 28 250)">60 cm</text>
+  <text x="665" y="215" font-size="12" fill="#2f6b3e">15</text>
+  <text x="665" y="330" font-size="12" fill="#2b5c9e">30</text>
+
+  <!-- ===== SIDE VIEW ===== -->
+  <text x="740" y="80" font-size="16" font-weight="bold" fill="#222">SIDE VIEW (from the end)</text>
+  <rect x="760" y="100" width="250" height="300" fill="#f7f7f7" stroke="#999" stroke-width="2" stroke-dasharray="8,5"/>
+  <rect x="748" y="90" width="12" height="320" fill="#ccc"/>
+  <text x="742" y="250" font-size="12" fill="#888" text-anchor="middle" transform="rotate(-90 742 250)">BACK WALL</text>
+
+  <g fill="#e8f1ea" stroke="#2f6b3e" stroke-width="2">
+    <rect x="760" y="175" width="125" height="75"/>
+    <rect x="885" y="175" width="125" height="75"/>
+  </g>
+  <text x="822" y="210" font-size="13" fill="#2f6b3e" text-anchor="middle">small</text>
+  <text x="822" y="228" font-size="12" fill="#2f6b3e" text-anchor="middle">(back)</text>
+  <text x="947" y="210" font-size="13" fill="#2f6b3e" text-anchor="middle">small</text>
+  <text x="947" y="228" font-size="12" fill="#2f6b3e" text-anchor="middle">(front)</text>
+
+  <rect x="760" y="250" width="255" height="150" fill="#dbe7f5" stroke="#2b5c9e" stroke-width="2"/>
+  <text x="887" y="330" font-size="15" font-weight="bold" fill="#2b5c9e" text-anchor="middle">LARGE</text>
+
+  <rect x="760" y="400" width="250" height="10" fill="#8a6a4a"/>
+  <g stroke="#444" stroke-width="1.5">
+    <line x1="760" y1="430" x2="1010" y2="430"/><line x1="760" y1="424" x2="760" y2="436"/><line x1="1010" y1="424" x2="1010" y2="436"/>
+  </g>
+  <text x="885" y="450" font-size="14" fill="#222" text-anchor="middle">50 cm deep</text>
+  <text x="1022" y="300" font-size="11" fill="#d53f8c">1 cm</text>
+  <text x="1022" y="314" font-size="11" fill="#d53f8c">overhang</text>
+  <text x="1015" y="470" font-size="12" fill="#666" text-anchor="end">FRONT →</text>
+
+  <!-- shopping list -->
+  <rect x="60" y="488" width="950" height="52" rx="8" fill="#fff8e6" stroke="#e0b84c"/>
+  <text x="80" y="512" font-size="15" font-weight="bold" fill="#222">Buy: 3 × SOCKERBIT 38×51×30 (large)  +  6 × SOCKERBIT 38×25×15 (small)</text>
+  <text x="80" y="530" font-size="13" fill="#555">Each large box has 2 small boxes on its lid, one behind the other. ≈ 260 L total, about 3× your current 75 L box.</text>
+</svg>
